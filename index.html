@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Apex Racing</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="hud" aria-label="게임 정보">
+        <div class="brand">
+          <span class="brand-mark">N</span>
+          <div>
+            <strong>NEON APEX</strong>
+            <small>RACING CLUB</small>
+          </div>
+        </div>
+
+        <div class="speedometer">
+          <span class="label">SPEED</span>
+          <strong id="speed">0</strong>
+          <small>KM/H</small>
+        </div>
+
+        <div class="stats">
+          <div>
+            <span class="label">DISTANCE</span>
+            <strong id="distance">0.00</strong>
+            <small>KM</small>
+          </div>
+          <div>
+            <span class="label">BEST</span>
+            <strong id="best">0.00</strong>
+            <small>KM</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="stage" id="stage">
+        <canvas id="game" aria-label="레이싱 게임"></canvas>
+
+        <div class="countdown" id="countdown" aria-live="polite"></div>
+
+        <div class="start-panel" id="startPanel">
+          <div class="panel-kicker">MIDNIGHT EVENT</div>
+          <h1>NEON<br /><span>APEX</span></h1>
+          <p>도로를 질주하며 장애물을 피하세요.</p>
+          <div class="garage" aria-label="레이스 설정">
+            <div class="selector">
+              <span>CAR</span>
+              <div class="option-list" id="carOptions">
+                <button class="option active" type="button" data-car="mint">민트</button>
+                <button class="option" type="button" data-car="blue">블루</button>
+                <button class="option" type="button" data-car="pink">핑크</button>
+              </div>
+            </div>
+            <div class="selector">
+              <span>TRACK</span>
+              <div class="option-list" id="trackOptions">
+                <button class="option active" type="button" data-track="neon">네온</button>
+                <button class="option" type="button" data-track="desert">사막</button>
+                <button class="option" type="button" data-track="snow">설원</button>
+              </div>
+            </div>
+          </div>
+          <button id="startButton" type="button">레이스 시작</button>
+          <div class="controls">
+            <span><kbd>←</kbd><kbd>→</kbd> 이동</span>
+            <span><kbd>Shift</kbd> 드리프트</span>
+            <span><kbd>Space</kbd> 부스트</span>
+          </div>
+        </div>
+
+        <div class="game-over" id="gameOver" hidden>
+          <div class="panel-kicker">RACE FINISHED</div>
+          <h2>충돌!</h2>
+          <p><span id="finalDistance">0.00</span> KM 달렸습니다</p>
+          <button id="restartButton" type="button">다시 시작</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
